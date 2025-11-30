@@ -1,0 +1,13 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>TRANG QUẢN TRỊ</h2>
+<div class="row">
+    <div class="col-md-3"><div class="panel panel-default"><div class="panel-body"><h4>Tổng đơn hàng</h4><h3>@ViewBag.TotalOrders</h3></div></div></div>
+    <div class="col-md-3"><div class="panel panel-default"><div class="panel-body"><h4>Khách hàng</h4><h3>@ViewBag.TotalCustomers</h3></div></div></div>
+    <div class="col-md-3"><div class="panel panel-default"><div class="panel-body"><h4>Sản phẩm</h4><h3>@ViewBag.TotalProducts</h3></div></div></div>
+</div>
+

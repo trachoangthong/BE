@@ -1,0 +1,163 @@
+﻿﻿@model BE.Models.ViewModel.RegisterVM
+@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .register-container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 40px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .register-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .register-header h2 {
+        color: #e63946;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    .form-control {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    .form-control:focus {
+        border-color: #e63946;
+        box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.25);
+    }
+    .btn-register {
+        width: 100%;
+        padding: 12px;
+        background-color: #e63946;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+    .btn-register:hover {
+        background-color: #d62828;
+        color: white;
+    }
+    .login-link {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+    .login-link a {
+        color: #e63946;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        border: 1px solid #c3e6cb;
+    }
+</style>
+
+<div class="container">
+    <div class="register-container">
+        <div class="register-header">
+            <h2><i class="bi bi-person-plus"></i> Đăng Ký Tài Khoản</h2>
+            <p class="text-muted">Tạo tài khoản mới để bắt đầu mua sắm</p>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert-success">
+                <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label">@Html.LabelFor(model => model.Username)</label>
+                        @Html.TextBoxFor(model => model.Username, new { @class = "form-control", placeholder = "Tên đăng nhập", required = "required" })
+                        @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label">@Html.LabelFor(model => model.CustomerName)</label>
+                        @Html.TextBoxFor(model => model.CustomerName, new { @class = "form-control", placeholder = "Họ và tên", required = "required" })
+                        @Html.ValidationMessageFor(model => model.CustomerName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label">@Html.LabelFor(model => model.Password)</label>
+                        @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Mật khẩu", required = "required" })
+                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label">@Html.LabelFor(model => model.ConfirmPassword)</label>
+                        @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control", placeholder = "Xác nhận mật khẩu", required = "required" })
+                        @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">@Html.LabelFor(model => model.CustomerPhone)</label>
+                @Html.TextBoxFor(model => model.CustomerPhone, new { @class = "form-control", placeholder = "Số điện thoại", required = "required" })
+                @Html.ValidationMessageFor(model => model.CustomerPhone, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">@Html.LabelFor(model => model.CustomerEmail)</label>
+                @Html.TextBoxFor(model => model.CustomerEmail, new { @class = "form-control", type = "email", placeholder = "Email", required = "required" })
+                @Html.ValidationMessageFor(model => model.CustomerEmail, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">@Html.LabelFor(model => model.CustomerAddress)</label>
+                @Html.TextAreaFor(model => model.CustomerAddress, new { @class = "form-control", rows = "3", placeholder = "Địa chỉ", required = "required" })
+                @Html.ValidationMessageFor(model => model.CustomerAddress, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-register">
+                <i class="bi bi-person-plus"></i> Đăng Ký
+            </button>
+        }
+
+        <div class="login-link">
+            <p class="mb-0">Bạn đã có tài khoản? <a href="@Url.Action("Login", "Account")">Đăng nhập ngay</a></p>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,110 @@
+﻿@model IEnumerable<BE.Models.Order>
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .order-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .order-header {
+        border-bottom: 2px solid #e63946;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+
+    .order-status {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .status-paid {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+        color: #333;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Lịch sử đơn hàng</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            <p>Bạn chưa có đơn hàng nào.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        foreach (var order in Model)
+        {
+            <div class="order-card">
+                <div class="order-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4>Đơn hàng #@order.OrderID</h4>
+                        <p class="text-muted mb-0">Ngày đặt: @order.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                    <div class="text-end">
+                        <p class="h5 text-danger mb-0">@order.TotalAmount.ToString("N0") đ</p>
+                        <span
+                            class="order-status @(order.PaymentStatus.Contains("COD") || order.PaymentStatus.Contains("Chưa") ? "status-pending" : "status-paid")">
+                            @order.PaymentStatus
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Trạng thái thanh toán:</strong> @order.PaymentStatus</p>
+                        <p><strong>Địa chỉ giao hàng:</strong></p>
+                        <p>@order.ShippingAddress</p>
+                    </div>
+                </div>
+
+                <h5>Chi tiết sản phẩm:</h5>
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in order.OrderDetails)
+                        {
+                            <tr>
+                                <td>@item.Product.ProductName</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.UnitPrice.ToString("N0") đ</td>
+                                <td>@((item.TotalPrice ?? 0).ToString("N0")) đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-info">
+                            <th colspan="3" class="text-end">Tổng cộng:</th>
+                            <th>@order.TotalAmount.ToString("N0") đ</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,47 @@
+﻿@model BE.Models.Product
+
+<head>
+    <style>
+        .img {
+            height: 250px;
+            max-width: 250px;
+        }
+    </style>
+</head>
+
+<div class="container-fluid">
+    <dl class="dl-horizontal">
+        <div class="col-md-3">
+            
+           <img src="@Html.DisplayFor(model => model.ProductImage)" />
+        </div>
+        <div class="col-md-3">
+            <dt>
+                Tên Sản Phẩm
+            </dt>
+
+            <dd> @Html.DisplayFor(model => model.ProductName)</dd>
+
+            <dt>
+                Mô Tả
+            </dt>
+
+            <dd>@Html.DisplayFor(model => model.ProductDescription)</dd>
+
+            <dt>
+                Đơn Giá
+            </dt>
+
+            <dd> @Html.DisplayFor(model => model.ProductPrice)</dd>
+
+
+
+            <dt>
+                Danh Mục
+            </dt>
+
+            <dd>@Html.DisplayFor(model => model.Category.CategoryName)</dd>
+            </div>
+    </dl>
+</div>
+

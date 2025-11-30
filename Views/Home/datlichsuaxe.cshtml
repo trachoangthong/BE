@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "datlichsuaxe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đặt lịch sửa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 600px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="datetime-local"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            background-color: #3b8beb;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 16px;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Đặt lịch sửa xe</h1>
+    <form id="repairForm">
+        <label for="name">Tên của bạn:</label>
+        <input type="text" id="name" required />
+
+        <label for="email">Email liên hệ:</label>
+        <input type="email" id="email" required />
+
+        <label for="datetime">Chọn ngày giờ sửa:</label>
+        <input type="datetime-local" id="datetime" required />
+
+        <label for="codeDescription">Mô tả xe cần sửa hoặc chèn file hình ảnh:</label>
+        <textarea id="codeDescription" rows="10" placeholder="viết mô tả xe của bạn để chúng tôi biết được tình trạng xe ..."></textarea>
+
+        <button type="submit">Đặt lịch</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('repairForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const datetime = document.getElementById('datetime').value;
+            const description = document.getElementById('codeDescription').value.trim();
+
+            if (!name || !email || !datetime) {
+                alert('Vui lòng điền đầy đủ thông tin.');
+                return;
+            }
+
+            // Đây là phần demo. Thường bạn sẽ gửi dữ liệu này lên server qua API.
+            document.getElementById('result').innerHTML = `
+                <h3>Bạn đã đặt lịch thành công!</h3>
+                <p><strong>Tên:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Ngày giờ sửa:</strong> ${new Date(datetime).toLocaleString()}</p>
+                <p><strong>Mô tả code hoặc code bạn gửi:</strong></p>
+                <pre>${description || 'Không có mô tả.'}</pre>
+            `;
+
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
+
+

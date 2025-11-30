@@ -1,0 +1,29 @@
+﻿﻿@model BE.Models.Category
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success">Xóa Danh Mục</h2>
+
+<h3 class="bg-danger">Bạn Chắc Chắn Muốn Xóa Danh Mục Này À?</h3>
+<div>
+    
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <div class="Control-label col-md-2>Tên Danh Mục"></div>
+            <div class="Col-md-10">
+            @Html.DisplayFor(model => model.CategoryName)
+            </div>
+            </div>
+  
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10"></div>
+                <input type="submit" value="Xóa" class="btn btn-primary" /> |
+                @Html.ActionLink("Quay Lại Danh Sách", "Index", null, new { @class = "btn btn-primary btn-sm" })
+            </div>
+            }
+        </div>

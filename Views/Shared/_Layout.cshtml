@@ -1,0 +1,232 @@
+﻿@{
+    // Lấy thông tin Controller và Action hiện tại
+    var currentController = ViewContext.RouteData.Values["Controller"].ToString();
+    var currentAction = ViewContext.RouteData.Values["Action"].ToString();
+
+    // Hàm kiểm tra để thêm class "active"
+    Func<string, string, string> isActive = (controller, action) =>
+    (currentController == controller && currentAction == action) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - CarServ</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+
+</head>
+
+<style>
+    .topbar {
+        color: #e41e26 !important;
+        font-weight: 500;
+    }
+
+        .topbar i,
+        .topbar .social-icon i {
+            color: #e41e26 !important;
+        }
+
+    /* === KHỐI CSS TỐI ƯU HÓA: Đảm bảo một hàng ngang duy nhất === */
+    .navbar-nav .nav-link,
+    .navbar-nav .dropdown-toggle {
+        color: #000 !important;
+        font-weight: 500;
+        /* Padding hợp lý để các nút xa nhau hơn */
+        padding-left: 0.8rem !important;
+        padding-right: 0.8rem !important;
+        /* NGĂN NGẮT DÒNG VÀ "CHỮ TRÊN CHỮ DƯỚI" */
+        white-space: nowrap;
+        /* Đồng bộ chữ viết hoa */
+        text-transform: uppercase;
+    }
+
+        .navbar-nav .nav-link.active {
+            color: #e41e26 !important;
+            /* Màu đỏ cho mục đang active */
+        }
+
+    .navbar-brand,
+    .navbar-brand i {
+        color: #e41e26 !important;
+    }
+</style>
+
+<body class="bg-light">
+
+    <div class="top-bar">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <i class="bi bi-geo-alt"></i> 123 Lý Thái Tổ, TP. HCM
+
+                &nbsp;&nbsp;
+
+                <i class="bi bi-clock"></i> Thứ 2 - Thứ 7 : 08.00 - 18.00
+
+            </div>
+
+            <div>
+
+                <i class="bi bi-telephone"></i> 0709 364 827
+
+                &nbsp;&nbsp;
+
+                <a href="#" class="text-dark"><i class="bi bi-facebook"></i></a>
+
+                <a href="#" class="text-dark"><i class="bi bi-twitter"></i></a>
+
+                <a href="#" class="text-dark"><i class="bi bi-instagram"></i></a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><i class="bi bi-car-front"></i> CarServ</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse d-flex justify-content-between" id="navMenu">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive("Home", "Index"))" href="@Url.Action("Index", "Home")">
+                            TRANG
+                            CHỦ
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive("Home", "About"))" href="@Url.Action("About", "Home")">
+                            GIỚI
+                            THIỆU
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive("Home", "Service"))" href="@Url.Action("Service", "Home")">
+                            DỊCH
+                            VỤ
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive("Home", "Contact"))" href="@Url.Action("Contact", "Home")">
+                            LIÊN
+                            HỆ
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive("Home", "datlichsuaxe"))"
+                           href="@Url.Action("datlichsuaxe", "Home")">ĐẶT LỊCH SỬA XE</a>
+                    </li>
+                    @if (Session["Username"] != null)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(isActive("Order", "OrderHistory"))"
+                               href="@Url.Action("OrderHistory", "Order")">
+                                <i class="bi bi-bag-check"></i> Đơn Hàng Của Tôi
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="@Url.Action("Logout", "Account")">
+                                <i class="bi bi-box-arrow-right"></i> Đăng Xuất
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(isActive("Account", "Login"))" href="@Url.Action("Login", "Account")">
+                                Đăng
+                                Nhập
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(isActive("Account", "Register"))"
+                               href="@Url.Action("Register", "Account")">Đăng Ký</a>
+                        </li>
+                    }
+                    <li class="nav-item">
+                        <a class="nav-link @(isActive("Cart", "Index"))" href="@Url.Action("Index", "Cart")">
+                            <i class="bi bi-cart"></i> Giỏ Hàng
+                            @if (Session["Cart"] != null)
+                            {
+                                var cart = Session["Cart"] as BE.Models.ViewModel.Cart;
+                                if (cart != null && cart.Items != null && cart.Items.Any())
+                                {
+                                    <span class="badge bg-danger">@cart.Items.Count()</span>
+                                }
+                            }
+                        </a>
+                    </li>
+                </ul>
+
+
+            </div>
+        </div>
+    </nav>
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-white pt-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Address</h5>
+                    <ul class="list-unstyled small opacity-75">
+                        <li><i class="bi bi-geo-alt me-2"></i> 123 Lý Thái Tổ, Q10, TPHCM</li>
+                        <li><i class="bi bi-telephone me-2"></i> +012 345 6789</li>
+                        <li><i class="bi bi-envelope me-2"></i> duchien12341@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Opening Hours</h5>
+                    <ul class="list-unstyled small opacity-75">
+                        <li>Mon–Fri: 09.00 AM – 09.00 PM</li>
+                        <li>Sat–Sun: 09.00 AM – 12.00 PM</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Newsletter</h5>
+                    <form class="d-flex gap-2">
+                        <input class="form-control" type="email" placeholder="Your email" />
+                        <button class="btn btn-danger" type="button">Signup</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-4 pt-3 small text-center opacity-75">
+                © Cửa Hàng Sửa Xe
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+
+</body>
+
+</html>

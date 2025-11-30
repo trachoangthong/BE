@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BE.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success">Danh Mục Sản Phẩm</h2>
+<table class="table bg-info col-lg-12 col-md-4 col-sm-3">
+    <tr>
+        <th class="bg-success col-lg-8 col-md-4 col-sm-2">
+            @*@Html.DisplayNameFor(model => model.CategoryName)*@ 
+            Tên Danh Mục
+        </th>
+        <th class="bg-success col-lg-4 col-md-2 col-sm-1"></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CategoryName)
+            </td>
+            <td>
+                @Html.ActionLink("Cập Nhật", "Edit", new { id = item.CategoryID }, new { @class = "btn-btnprimary btn-sm" })
+                @Html.ActionLink("Chi Tiết", "Detail", new { id = item.CategoryID }, new { @class = "btn-btnprimary btn-sm" })
+                @Html.ActionLink("Xóa", "Delete", new { id = item.CategoryID }, new { @class = "btn-btnprimary btn-sm" })
+
+            </td>
+        </tr>
+    }
+
+</table>
+<p>
+    @Html.ActionLink("Thêm Mới", "Create", null, new { @class = "btn btn-primary" })
+</p>

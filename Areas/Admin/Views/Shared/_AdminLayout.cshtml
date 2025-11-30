@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - QUẢN TRỊ WEBSITE</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+
+    <body class="bg-light">
+
+        <!-- ========== TOPBAR ========== -->
+        <div class="top-bar">
+
+            <div class="container d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <i class="bi bi-geo-alt"></i> 123 Lý Thái Tổ, TP. HCM
+
+                    &nbsp;&nbsp;
+
+                    <i class="bi bi-clock"></i> Thứ 2 - Thứ 7 : 08.00 - 18.00
+
+                </div>
+
+                <div>
+
+                    <i class="bi bi-telephone"></i> 0123 456 789
+
+                    &nbsp;&nbsp;
+
+                    <a href="#" class="text-dark"><i class="bi bi-facebook"></i></a>
+
+                    <a href="#" class="text-dark"><i class="bi bi-twitter"></i></a>
+
+                    <a href="#" class="text-dark"><i class="bi bi-instagram"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+            <div class="container">
+                @Html.ActionLink("MyStore", "Index", "Admin/Home", new { area = "" }, new { @class = "navbar-brand" })
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Danh Mục", "Index", "Admin/Categories", new { area = "" }, new { @Class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Sản Phẩm", "Index", "Admin/Products", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Khách Hàng", "Index", "Customers", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Đơn Hàng", "Index", "Orders", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Tài Khoản", "Index", "Users", new { area = "" }, new { @class = "nav-link" })</li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container body-content">
+            @RenderBody()
+            <hr />
+            <footer>
+                <p>&copy; @DateTime.Now.Year - CarServ</p>
+                <h4>Contact</h4>
+                <p>Trac Hoang Thong</p>
+            </footer>
+        </div>
+
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")
+        @RenderSection("scripts", required: false)
+    </body>
+</html>

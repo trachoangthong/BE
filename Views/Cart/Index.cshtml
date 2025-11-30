@@ -1,0 +1,159 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .shoppingcart {
+        background-color: ghostwhite;
+    }
+
+    .cart-section {
+        background-color: white;
+        border: 1px groove #ffffff;
+        border-radius: 10px;
+        padding: 10px 5px;
+        margin: 10px;
+    }
+
+    .cart-button {
+        width: 250px;
+        border: 1px solid #808080;
+        margin: 5px;
+    }
+
+    .shoppingcart tr {
+        font-size: smaller;
+    }
+</style>
+
+<script language="JavaScript">
+    function cartUpdateQuantity(id, newQuantity) {
+        // Đảm bảo newQuantity là số nguyên và >= 1
+        newQuantity = parseInt(newQuantity);
+        if (isNaN(newQuantity) || newQuantity < 1) {
+            return;
+        }
+
+        // Cập nhật giá trị hiển thị trong input ngay lập tức để tránh lag UI
+        const quantityInput = document.getElementById('quantity_' + id);
+        if (quantityInput) {
+            quantityInput.value = newQuantity;
+        }
+
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '@Url.Action("UpdateQuantity", "Cart")';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        form.appendChild(idInput);
+
+        const quantityHiddenInput = document.createElement('input');
+        quantityHiddenInput.type = 'hidden';
+        quantityHiddenInput.name = 'quantity';
+        quantityHiddenInput.value = newQuantity;
+        form.appendChild(quantityHiddenInput);
+
+        // Thêm AntiForgeryToken nếu cần
+        const token = document.querySelector('input[name="__RequestVerificationToken"]');
+        if (token) {
+            const tokenInput = document.createElement('input');
+            tokenInput.type = 'hidden';
+            tokenInput.name = '__RequestVerificationToken';
+            tokenInput.value = token.value;
+            form.appendChild(tokenInput);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+
+<h2>GIỎ HÀNG</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle"></i> @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="shoppingcart">
+    @if (Model == null)
+    {
+        <p>Bạn chưa có sản phẩm nào trong giỏ.</p>
+    }
+    else
+    {
+        <div class="col-md-8 cart-section">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th colspan="2">Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                        <th title="Xóa tất cả mặt hàng trong giỏ">
+                            <a href="@Url.Action("ClearCart", "Cart", null)">
+                                <img src="https://e7.pngegg.com/pngimages/748/768/png-clipart-computer-icons-html-waste-bin-white-rectangle.png" style="max-height:20px;" />
+                            </a>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@item.ProductImage" alt="@item.ProductName" style="max-height:80px;" />
+                            </td>
+                            <td class="col-md-3">@item.ProductName</td>
+                            <td>
+                                <button type="button" style="width:20px;" onclick="cartUpdateQuantity(@item.ProductID, parseInt(document.getElementById('quantity_@item.ProductID').value) - 1)">-</button>
+                                <input type="number" id="quantity_@item.ProductID" value="@item.Quantity" min="1" max="100" style="width:40px; text-align:right;" readonly />
+                                <button type="button" style="width:20px;" onclick="cartUpdateQuantity(@item.ProductID, parseInt(document.getElementById('quantity_@item.ProductID').value) + 1)">+</button>
+                            </td>
+                            <td>@item.UnitPrice.ToString("N0")</td>
+                            <td>@item.TotalPrice.ToString("N0")</td>
+                            <td>
+                                <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductID })">
+                                    <img src="https://e7.pngegg.com/pngimages/748/768/png-clipart-computer-icons-html-waste-bin-white-rectangle.png" style="max-height:20px;" />
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-3 cart-section">
+            <div>
+                <strong>
+                    Tổng giá trị: &nbsp;
+                    <span style="color: red;">@Model.TotalValue().ToString("N0")</span>
+                </strong>
+            </div>
+            <div>
+                @Html.ActionLink("Mua hàng", "Checkout", "Order", null, new { @class = "btn btn-danger cart-button" })
+            </div>
+        </div>
+    }
+</div>
+
+<div class="col-md-12">
+    @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-warning cart-button" })
+</div>
+
